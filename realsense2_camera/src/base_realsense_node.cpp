@@ -769,6 +769,14 @@ rclcpp::Time BaseRealSenseNode::frameSystemTimeSec(rs2::frame frame)
     {
         double elapsed_camera_ns = millisecondsToNanoseconds(timestamp_ms - _camera_time_base);
 
+	if (_pre_timestamp_ms > timestamp_ms) // hardware timestamp resetted                                                                                                                                                                                                et
+        {
+            _ros_time_base = _node.now();
+            _camera_time_base = timestamp_ms;
+	    elapsed_camera_ns = millisecondsToNanoseconds(timestamp_ms - _camera_time_base);
+        }
+        _pre_timestamp_ms = timestamp_ms;
+
         /*
         Fixing deprecated-declarations compilation error for EOL distro (foxy)
         */

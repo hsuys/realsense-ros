@@ -387,6 +387,7 @@ namespace realsense2_camera
         std::map<stream_index_pair, sensor_msgs::msg::CameraInfo> _camera_info;
         std::atomic_bool _is_initialized_time_base;
         double _camera_time_base;
+	double _pre_timestamp_ms;
 
         rclcpp::Time _ros_time_base;
         bool _sync_frames;
