@@ -773,7 +773,7 @@ rclcpp::Time BaseRealSenseNode::frameSystemTimeSec(rs2::frame frame)
         {
             _ros_time_base = _node.now();
             _camera_time_base = timestamp_ms;
-	    elapsed_camera_ns = millisecondsToNanoseconds(timestamp_ms - _camera_time_base);
+            elapsed_camera_ns = millisecondsToNanoseconds(timestamp_ms - _camera_time_base);
         }
         _pre_timestamp_ms = timestamp_ms;
 
