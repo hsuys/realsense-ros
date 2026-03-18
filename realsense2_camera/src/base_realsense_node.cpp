@@ -1817,6 +1817,14 @@ double BaseRealSenseNode::frameSystemTimeSec(rs2::frame frame)
     if (frame.get_frame_timestamp_domain() == RS2_TIMESTAMP_DOMAIN_HARDWARE_CLOCK)
     {
         double elapsed_camera_ms = (/*ms*/ frame.get_timestamp() - /*ms*/ _camera_time_base) / 1000.0;
+        if (_pre_timestamp > frame.get_timestamp()) // hardware timestamp resetted. Rebase _ros_time_base and _camera_time_base
+        {
+            _ros_time_base = ros::Time::now();
+            _camera_time_base = frame.get_timestamp();
+            elapsed_camera_ms = (/*ms*/ frame.get_timestamp() - /*ms*/ _camera_time_base) / 1000.0;
+        }
+        _pre_timestamp = frame.get_timestamp();
+
         return (_ros_time_base.toSec() + elapsed_camera_ms);
     }
     else
